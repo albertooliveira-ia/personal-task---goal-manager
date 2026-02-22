@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Task Master</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Task Master</h1>
+        
+        <form action="/add" method="POST">
+            <input type="text" name="task_name" placeholder="New goal..." required>
+            <button type="submit">ADD</button>
+        </form>
+
+        <ul>
+            {% for t in tasks %}
+            <li>
+                <span>{{ t.task }}</span>
+                <small>{{ t.status }}</small>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
